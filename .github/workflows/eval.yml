@@ -1,0 +1,38 @@
+name: tests-and-eval-gate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - run: pip install -r requirements-ci.txt
+      - run: python -m pytest -q
+
+  # The full ablation needs Postgres + GPU models + a Gemini key, so it runs locally.
+  # Commit eval/runs/<run>/summary.json with your change; this job fails the build if any
+  # gated metric dropped beyond tolerance relative to eval/baseline.json.
+  regression-gate:
+    runs-on: ubuntu-latest
+    needs: unit-tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pydantic-settings
+      - name: Compare latest committed run with baseline
+        run: |
+          latest=$(ls -td eval/runs/*/summary.json 2>/dev/null | head -1)
+          if [ -z "$latest" ] || [ ! -f eval/baseline.json ]; then
+            echo "No committed run summary or baseline yet; skipping gate."; exit 0
+          fi
+          python -m scripts.check_regression "$latest"

@@ -1,0 +1,591 @@
+{
+ "steps": {
+  "r0_dense": {
+   "metrics": {
+    "precision": {
+     "mean": 0.2875,
+     "lo": 0.175,
+     "hi": 0.41250000000000003,
+     "n": 16
+    },
+    "recall": {
+     "mean": 0.71875,
+     "lo": 0.5,
+     "hi": 0.90625,
+     "n": 16
+    },
+    "mrr": {
+     "mean": 0.5729166666666666,
+     "lo": 0.3645833333333333,
+     "hi": 0.7708333333333333,
+     "n": 16
+    },
+    "doc_hit": {
+     "mean": 0.8125,
+     "lo": 0.625,
+     "hi": 1.0,
+     "n": 16
+    },
+    "faithfulness": {
+     "mean": 0.9772727272727272,
+     "lo": 0.9378787878787879,
+     "hi": 1.0,
+     "n": 15
+    },
+    "correctness": {
+     "mean": 0.75,
+     "lo": 0.53125,
+     "hi": 0.9375,
+     "n": 16
+    },
+    "abstention_correct": {
+     "mean": 0.7368421052631579,
+     "lo": 0.5263157894736842,
+     "hi": 0.8947368421052632,
+     "n": 19
+    },
+    "citation_valid": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    }
+   },
+   "by_type": {
+    "lookup": {
+     "recall": 0.6666666666666666,
+     "mrr": 0.5555555555555555,
+     "correctness": 0.6666666666666666,
+     "faithfulness": 1.0,
+     "abstention_correct": 0.6666666666666666
+    },
+    "conceptual": {
+     "recall": 0.6666666666666666,
+     "mrr": 0.38888888888888884,
+     "correctness": 0.75,
+     "faithfulness": 0.9583333333333334,
+     "abstention_correct": 1.0
+    },
+    "synthesis": {
+     "recall": 0.875,
+     "mrr": 0.875,
+     "correctness": 0.875,
+     "faithfulness": 1.0,
+     "abstention_correct": 1.0
+    },
+    "unanswerable": {
+     "recall": NaN,
+     "mrr": NaN,
+     "correctness": NaN,
+     "faithfulness": 0.9090909090909091,
+     "abstention_correct": 0.0
+    }
+   },
+   "vs_prev": {},
+   "latency": {
+    "retrieval_p50": 425.4,
+    "retrieval_p95": 3607.699999999997,
+    "total_p50": 5247.3,
+    "total_p95": 13747.799999999997
+   },
+   "cost": {
+    "calls_per_q": 1.0,
+    "in_tokens_per_q": 2369.2631578947367,
+    "out_tokens_per_q": 131.31578947368422,
+    "usd_per_q": 0.0,
+    "judge_usd_total": 0.0,
+    "models": [
+     "gemma-4-26b-a4b-it",
+     "gemma-4-31b-it"
+    ]
+   }
+  },
+  "r4_rerank": {
+   "metrics": {
+    "precision": {
+     "mean": 0.35000000000000003,
+     "lo": 0.25,
+     "hi": 0.45,
+     "n": 16
+    },
+    "recall": {
+     "mean": 0.90625,
+     "lo": 0.75,
+     "hi": 1.0,
+     "n": 16
+    },
+    "mrr": {
+     "mean": 0.8333333333333333,
+     "lo": 0.6666666666666666,
+     "hi": 0.96875,
+     "n": 16
+    },
+    "doc_hit": {
+     "mean": 0.9375,
+     "lo": 0.8125,
+     "hi": 1.0,
+     "n": 16
+    },
+    "faithfulness": {
+     "mean": 0.9632352941176471,
+     "lo": 0.8970588235294118,
+     "hi": 1.0,
+     "n": 17
+    },
+    "correctness": {
+     "mean": 0.9375,
+     "lo": 0.8125,
+     "hi": 1.0,
+     "n": 16
+    },
+    "abstention_correct": {
+     "mean": 0.7894736842105263,
+     "lo": 0.5789473684210527,
+     "hi": 0.9473684210526315,
+     "n": 19
+    },
+    "citation_valid": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    }
+   },
+   "by_type": {
+    "lookup": {
+     "recall": 0.8333333333333334,
+     "mrr": 0.8333333333333334,
+     "correctness": 0.8333333333333334,
+     "faithfulness": 1.0,
+     "abstention_correct": 0.8333333333333334
+    },
+    "conceptual": {
+     "recall": 1.0,
+     "mrr": 0.8333333333333334,
+     "correctness": 1.0,
+     "faithfulness": 1.0,
+     "abstention_correct": 1.0
+    },
+    "synthesis": {
+     "recall": 0.875,
+     "mrr": 0.8333333333333333,
+     "correctness": 1.0,
+     "faithfulness": 1.0,
+     "abstention_correct": 1.0
+    },
+    "unanswerable": {
+     "recall": NaN,
+     "mrr": NaN,
+     "correctness": NaN,
+     "faithfulness": 0.6875,
+     "abstention_correct": 0.0
+    }
+   },
+   "vs_prev": {
+    "precision": {
+     "diff": 0.0625,
+     "lo": -0.012500000000000011,
+     "hi": 0.15000000000000002,
+     "p": 0.1716,
+     "n": 16
+    },
+    "recall": {
+     "diff": 0.1875,
+     "lo": 0.0,
+     "hi": 0.375,
+     "p": 0.08,
+     "n": 16
+    },
+    "mrr": {
+     "diff": 0.2604166666666667,
+     "lo": 0.07291666666666666,
+     "hi": 0.4791666666666667,
+     "p": 0.006,
+     "n": 16
+    },
+    "doc_hit": {
+     "diff": 0.125,
+     "lo": 0.0,
+     "hi": 0.3125,
+     "p": 0.2452,
+     "n": 16
+    },
+    "faithfulness": {
+     "diff": 0.014393939393939396,
+     "lo": -0.006818181818181812,
+     "hi": 0.05,
+     "p": 0.6984,
+     "n": 15
+    },
+    "correctness": {
+     "diff": 0.1875,
+     "lo": 0.03125,
+     "hi": 0.375,
+     "p": 0.0212,
+     "n": 16
+    },
+    "abstention_correct": {
+     "diff": 0.05263157894736842,
+     "lo": 0.0,
+     "hi": 0.15789473684210525,
+     "p": 0.7248,
+     "n": 19
+    },
+    "citation_valid": {
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "p": NaN,
+     "n": 0
+    }
+   },
+   "latency": {
+    "retrieval_p50": 15593.3,
+    "retrieval_p95": 22925.169999999875,
+    "total_p50": 19687.1,
+    "total_p95": 61541.89999999996
+   },
+   "cost": {
+    "calls_per_q": 1.0,
+    "in_tokens_per_q": 2049.3684210526317,
+    "out_tokens_per_q": 118.84210526315789,
+    "usd_per_q": 0.0,
+    "judge_usd_total": 0.0,
+    "models": [
+     "gemma-4-26b-a4b-it",
+     "gemma-4-31b-it"
+    ]
+   }
+  },
+  "g1_grounded": {
+   "metrics": {
+    "precision": {
+     "mean": 0.38750000000000007,
+     "lo": 0.30000000000000004,
+     "hi": 0.47500000000000003,
+     "n": 16
+    },
+    "recall": {
+     "mean": 0.96875,
+     "lo": 0.90625,
+     "hi": 1.0,
+     "n": 16
+    },
+    "mrr": {
+     "mean": 0.8958333333333333,
+     "lo": 0.7708333333333333,
+     "hi": 1.0,
+     "n": 16
+    },
+    "doc_hit": {
+     "mean": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "n": 16
+    },
+    "faithfulness": {
+     "mean": 0.9558823529411765,
+     "lo": 0.8823529411764706,
+     "hi": 1.0,
+     "n": 17
+    },
+    "correctness": {
+     "mean": 0.9375,
+     "lo": 0.84375,
+     "hi": 1.0,
+     "n": 16
+    },
+    "abstention_correct": {
+     "mean": 0.9473684210526315,
+     "lo": 0.8421052631578947,
+     "hi": 1.0,
+     "n": 19
+    },
+    "citation_valid": {
+     "mean": 0.9444444444444444,
+     "lo": 0.8333333333333334,
+     "hi": 1.0,
+     "n": 18
+    }
+   },
+   "by_type": {
+    "lookup": {
+     "recall": 1.0,
+     "mrr": 1.0,
+     "correctness": 1.0,
+     "faithfulness": 1.0,
+     "abstention_correct": 1.0
+    },
+    "conceptual": {
+     "recall": 1.0,
+     "mrr": 0.8333333333333334,
+     "correctness": 0.9166666666666666,
+     "faithfulness": 0.9583333333333334,
+     "abstention_correct": 1.0
+    },
+    "synthesis": {
+     "recall": 0.875,
+     "mrr": 0.8333333333333333,
+     "correctness": 0.875,
+     "faithfulness": 1.0,
+     "abstention_correct": 1.0
+    },
+    "unanswerable": {
+     "recall": NaN,
+     "mrr": NaN,
+     "correctness": NaN,
+     "faithfulness": 0.5,
+     "abstention_correct": 0.6666666666666666
+    }
+   },
+   "vs_prev": {
+    "precision": {
+     "diff": 0.037500000000000006,
+     "lo": 0.0,
+     "hi": 0.07500000000000001,
+     "p": 0.0624,
+     "n": 16
+    },
+    "recall": {
+     "diff": 0.0625,
+     "lo": 0.0,
+     "hi": 0.1875,
+     "p": 0.7024,
+     "n": 16
+    },
+    "mrr": {
+     "diff": 0.0625,
+     "lo": 0.0,
+     "hi": 0.1875,
+     "p": 0.7024,
+     "n": 16
+    },
+    "doc_hit": {
+     "diff": 0.0625,
+     "lo": 0.0,
+     "hi": 0.1875,
+     "p": 0.7024,
+     "n": 16
+    },
+    "faithfulness": {
+     "diff": -0.015625,
+     "lo": -0.046875,
+     "hi": 0.0,
+     "p": 0.6956,
+     "n": 16
+    },
+    "correctness": {
+     "diff": 0.0,
+     "lo": -0.125,
+     "hi": 0.15625,
+     "p": 1.0,
+     "n": 16
+    },
+    "abstention_correct": {
+     "diff": 0.15789473684210525,
+     "lo": 0.0,
+     "hi": 0.3157894736842105,
+     "p": 0.076,
+     "n": 19
+    },
+    "citation_valid": {
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "p": NaN,
+     "n": 0
+    }
+   },
+   "latency": {
+    "retrieval_p50": 15561.6,
+    "retrieval_p95": 16165.359999999995,
+    "total_p50": 18854.2,
+    "total_p95": 22658.34999999998
+   },
+   "cost": {
+    "calls_per_q": 1.0,
+    "in_tokens_per_q": 2247.6315789473683,
+    "out_tokens_per_q": 110.10526315789474,
+    "usd_per_q": 0.0,
+    "judge_usd_total": 0.0,
+    "models": [
+     "gemma-4-26b-a4b-it",
+     "gemma-4-31b-it"
+    ]
+   }
+  },
+  "g2_verified": {
+   "metrics": {
+    "precision": {
+     "mean": 0.38750000000000007,
+     "lo": 0.30000000000000004,
+     "hi": 0.47500000000000003,
+     "n": 16
+    },
+    "recall": {
+     "mean": 0.96875,
+     "lo": 0.90625,
+     "hi": 1.0,
+     "n": 16
+    },
+    "mrr": {
+     "mean": 0.8958333333333333,
+     "lo": 0.7708333333333333,
+     "hi": 1.0,
+     "n": 16
+    },
+    "doc_hit": {
+     "mean": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "n": 16
+    },
+    "faithfulness": {
+     "mean": 0.984375,
+     "lo": 0.953125,
+     "hi": 1.0,
+     "n": 16
+    },
+    "correctness": {
+     "mean": 0.9375,
+     "lo": 0.84375,
+     "hi": 1.0,
+     "n": 16
+    },
+    "abstention_correct": {
+     "mean": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "n": 19
+    },
+    "citation_valid": {
+     "mean": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "n": 17
+    }
+   },
+   "by_type": {
+    "lookup": {
+     "recall": 1.0,
+     "mrr": 1.0,
+     "correctness": 1.0,
+     "faithfulness": 1.0,
+     "abstention_correct": 1.0
+    },
+    "conceptual": {
+     "recall": 1.0,
+     "mrr": 0.8333333333333334,
+     "correctness": 0.9166666666666666,
+     "faithfulness": 0.9583333333333334,
+     "abstention_correct": 1.0
+    },
+    "synthesis": {
+     "recall": 0.875,
+     "mrr": 0.8333333333333333,
+     "correctness": 0.875,
+     "faithfulness": 1.0,
+     "abstention_correct": 1.0
+    },
+    "unanswerable": {
+     "recall": NaN,
+     "mrr": NaN,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": 1.0
+    }
+   },
+   "vs_prev": {
+    "precision": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0,
+     "n": 16
+    },
+    "recall": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0,
+     "n": 16
+    },
+    "mrr": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0,
+     "n": 16
+    },
+    "doc_hit": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0,
+     "n": 16
+    },
+    "faithfulness": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0,
+     "n": 16
+    },
+    "correctness": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0,
+     "n": 16
+    },
+    "abstention_correct": {
+     "diff": 0.05263157894736842,
+     "lo": 0.0,
+     "hi": 0.15789473684210525,
+     "p": 0.7296,
+     "n": 19
+    },
+    "citation_valid": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0,
+     "n": 17
+    }
+   },
+   "latency": {
+    "retrieval_p50": 15561.6,
+    "retrieval_p95": 16165.359999999995,
+    "total_p50": 21786.4,
+    "total_p95": 28528.43999999998
+   },
+   "cost": {
+    "calls_per_q": 1.9473684210526316,
+    "in_tokens_per_q": 3466.0526315789475,
+    "out_tokens_per_q": 230.89473684210526,
+    "usd_per_q": 0.0,
+    "judge_usd_total": 0.0,
+    "models": [
+     "gemma-4-26b-a4b-it",
+     "gemma-4-31b-it"
+    ]
+   }
+  }
+ },
+ "complete_steps": [
+  "r0_dense",
+  "r4_rerank",
+  "g1_grounded",
+  "g2_verified"
+ ],
+ "n_items": 19,
+ "requested_steps": [
+  "r0_dense",
+  "r4_rerank",
+  "g1_grounded",
+  "g2_verified"
+ ],
+ "subset": "all non-rejected items (100; 25 human-verified); stratified sample of 25; scored on the 19 questions answered in every step",
+ "run": "2026-12-12_q25",
+ "retrieval_only": false
+}

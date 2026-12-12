@@ -1,0 +1,15 @@
+# CI: unit tests + regression gate. No torch / GPU models needed.
+httpx>=0.27
+pydantic>=2.7
+pydantic-settings>=2.3
+tenacity>=8.3
+tqdm>=4.66
+psycopg[binary]>=3.2
+pgvector>=0.3
+pymupdf>=1.24
+pymupdf4llm>=0.0.17
+tiktoken>=0.7
+google-genai>=1.0
+numpy>=1.26
+fastapi>=0.111
+pytest>=8

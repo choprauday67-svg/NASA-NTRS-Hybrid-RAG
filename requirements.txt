@@ -1,0 +1,29 @@
+# Core
+httpx>=0.27
+pydantic>=2.7
+pydantic-settings>=2.3
+python-dotenv>=1.0
+tenacity>=8.3
+tqdm>=4.66
+
+# Database
+psycopg[binary]>=3.2
+pgvector>=0.3
+
+# Parsing / chunking
+pymupdf>=1.24
+pymupdf4llm>=0.0.17
+tiktoken>=0.7
+
+# Embeddings + reranker (local, zero-cost) -- Phase 2
+sentence-transformers>=3.0
+
+# LLM -- Phase 3 (official SDK; NOT google-generativeai)
+google-genai>=1.0
+
+# API -- Phase 4
+fastapi>=0.111
+uvicorn[standard]>=0.30
+
+# Eval -- Phase 4
+numpy>=1.26

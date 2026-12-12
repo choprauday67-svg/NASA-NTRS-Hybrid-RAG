@@ -1,0 +1,1203 @@
+{
+ "steps": {
+  "r0_dense": {
+   "metrics": {
+    "precision": {
+     "mean": 0.26117647058823523,
+     "lo": 0.2164705882352941,
+     "hi": 0.30588235294117644,
+     "n": 85
+    },
+    "recall": {
+     "mean": 0.6882352941176471,
+     "lo": 0.5941176470588235,
+     "hi": 0.7764705882352941,
+     "n": 85
+    },
+    "mrr": {
+     "mean": 0.6037254901960785,
+     "lo": 0.5135294117647059,
+     "hi": 0.693921568627451,
+     "n": 85
+    },
+    "doc_hit": {
+     "mean": 0.8588235294117647,
+     "lo": 0.788235294117647,
+     "hi": 0.9294117647058824,
+     "n": 85
+    },
+    "faithfulness": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "correctness": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "abstention_correct": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "citation_valid": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    }
+   },
+   "by_type": {
+    "lookup": {
+     "recall": 0.6666666666666666,
+     "mrr": 0.5455555555555556,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    },
+    "conceptual": {
+     "recall": 0.7666666666666667,
+     "mrr": 0.5872222222222221,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    },
+    "synthesis": {
+     "recall": 0.62,
+     "mrr": 0.6933333333333335,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    },
+    "unanswerable": {
+     "recall": NaN,
+     "mrr": NaN,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    }
+   },
+   "vs_prev": {},
+   "latency": {
+    "retrieval_p50": 174.25,
+    "retrieval_p95": 734.92,
+    "total_p50": NaN,
+    "total_p95": NaN
+   },
+   "cost": {
+    "calls_per_q": 0,
+    "in_tokens_per_q": 0,
+    "out_tokens_per_q": 0,
+    "usd_per_q": 0,
+    "judge_usd_total": 0,
+    "models": []
+   }
+  },
+  "r1_hybrid": {
+   "metrics": {
+    "precision": {
+     "mean": 0.24470588235294113,
+     "lo": 0.20235294117647057,
+     "hi": 0.28705882352941176,
+     "n": 85
+    },
+    "recall": {
+     "mean": 0.6882352941176471,
+     "lo": 0.5941176470588235,
+     "hi": 0.7764705882352941,
+     "n": 85
+    },
+    "mrr": {
+     "mean": 0.5415686274509804,
+     "lo": 0.4527352941176471,
+     "hi": 0.6286372549019607,
+     "n": 85
+    },
+    "doc_hit": {
+     "mean": 0.8588235294117647,
+     "lo": 0.7764705882352941,
+     "hi": 0.9294117647058824,
+     "n": 85
+    },
+    "faithfulness": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "correctness": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "abstention_correct": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "citation_valid": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    }
+   },
+   "by_type": {
+    "lookup": {
+     "recall": 0.7333333333333333,
+     "mrr": 0.5005555555555555,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    },
+    "conceptual": {
+     "recall": 0.7333333333333333,
+     "mrr": 0.48944444444444446,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    },
+    "synthesis": {
+     "recall": 0.58,
+     "mrr": 0.6533333333333334,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    },
+    "unanswerable": {
+     "recall": NaN,
+     "mrr": NaN,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    }
+   },
+   "vs_prev": {
+    "precision": {
+     "diff": -0.016470588235294122,
+     "lo": -0.047058823529411764,
+     "hi": 0.014117647058823526,
+     "p": 0.278,
+     "n": 85
+    },
+    "recall": {
+     "diff": 0.0,
+     "lo": -0.07058823529411765,
+     "hi": 0.07073529411764491,
+     "p": 1.0,
+     "n": 85
+    },
+    "mrr": {
+     "diff": -0.062156862745098025,
+     "lo": -0.12941666666666668,
+     "hi": 0.004117647058823532,
+     "p": 0.068,
+     "n": 85
+    },
+    "doc_hit": {
+     "diff": 0.0,
+     "lo": -0.058823529411764705,
+     "hi": 0.058823529411764705,
+     "p": 1.0,
+     "n": 85
+    },
+    "faithfulness": {
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "p": NaN,
+     "n": 0
+    },
+    "correctness": {
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "p": NaN,
+     "n": 0
+    },
+    "abstention_correct": {
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "p": NaN,
+     "n": 0
+    },
+    "citation_valid": {
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "p": NaN,
+     "n": 0
+    }
+   },
+   "latency": {
+    "retrieval_p50": 960.4,
+    "retrieval_p95": 1338.085,
+    "total_p50": NaN,
+    "total_p95": NaN
+   },
+   "cost": {
+    "calls_per_q": 0,
+    "in_tokens_per_q": 0,
+    "out_tokens_per_q": 0,
+    "usd_per_q": 0,
+    "judge_usd_total": 0,
+    "models": []
+   }
+  },
+  "r2_ctx": {
+   "metrics": {
+    "precision": {
+     "mean": 0.25176470588235295,
+     "lo": 0.20941176470588233,
+     "hi": 0.29411764705882354,
+     "n": 85
+    },
+    "recall": {
+     "mean": 0.6882352941176471,
+     "lo": 0.5941176470588235,
+     "hi": 0.7764705882352941,
+     "n": 85
+    },
+    "mrr": {
+     "mean": 0.5262745098039215,
+     "lo": 0.43862254901960784,
+     "hi": 0.6145098039215686,
+     "n": 85
+    },
+    "doc_hit": {
+     "mean": 0.8117647058823529,
+     "lo": 0.7294117647058823,
+     "hi": 0.8941176470588236,
+     "n": 85
+    },
+    "faithfulness": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "correctness": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "abstention_correct": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "citation_valid": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    }
+   },
+   "by_type": {
+    "lookup": {
+     "recall": 0.6333333333333333,
+     "mrr": 0.42777777777777776,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    },
+    "conceptual": {
+     "recall": 0.7333333333333333,
+     "mrr": 0.4677777777777778,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    },
+    "synthesis": {
+     "recall": 0.7,
+     "mrr": 0.7146666666666666,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    },
+    "unanswerable": {
+     "recall": NaN,
+     "mrr": NaN,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    }
+   },
+   "vs_prev": {
+    "precision": {
+     "diff": 0.007058823529411766,
+     "lo": -0.014117647058823532,
+     "hi": 0.030588235294117652,
+     "p": 0.5876,
+     "n": 85
+    },
+    "recall": {
+     "diff": 0.0,
+     "lo": -0.07058823529411765,
+     "hi": 0.06470588235294118,
+     "p": 1.0,
+     "n": 85
+    },
+    "mrr": {
+     "diff": -0.015294117647058824,
+     "lo": -0.05862745098039216,
+     "hi": 0.026862745098039216,
+     "p": 0.4984,
+     "n": 85
+    },
+    "doc_hit": {
+     "diff": -0.047058823529411764,
+     "lo": -0.09411764705882353,
+     "hi": -0.011764705882352941,
+     "p": 0.0312,
+     "n": 85
+    },
+    "faithfulness": {
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "p": NaN,
+     "n": 0
+    },
+    "correctness": {
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "p": NaN,
+     "n": 0
+    },
+    "abstention_correct": {
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "p": NaN,
+     "n": 0
+    },
+    "citation_valid": {
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "p": NaN,
+     "n": 0
+    }
+   },
+   "latency": {
+    "retrieval_p50": 894.4,
+    "retrieval_p95": 1387.725,
+    "total_p50": NaN,
+    "total_p95": NaN
+   },
+   "cost": {
+    "calls_per_q": 0,
+    "in_tokens_per_q": 0,
+    "out_tokens_per_q": 0,
+    "usd_per_q": 0,
+    "judge_usd_total": 0,
+    "models": []
+   }
+  },
+  "r3_layout": {
+   "metrics": {
+    "precision": {
+     "mean": 0.2399999999999999,
+     "lo": 0.19999999999999996,
+     "hi": 0.28470588235294114,
+     "n": 85
+    },
+    "recall": {
+     "mean": 0.7058823529411765,
+     "lo": 0.611764705882353,
+     "hi": 0.7942647058823508,
+     "n": 85
+    },
+    "mrr": {
+     "mean": 0.5452941176470589,
+     "lo": 0.4572549019607844,
+     "hi": 0.6352941176470588,
+     "n": 85
+    },
+    "doc_hit": {
+     "mean": 0.8588235294117647,
+     "lo": 0.7764705882352941,
+     "hi": 0.9294117647058824,
+     "n": 85
+    },
+    "faithfulness": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "correctness": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "abstention_correct": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "citation_valid": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    }
+   },
+   "by_type": {
+    "lookup": {
+     "recall": 0.7,
+     "mrr": 0.4761111111111111,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    },
+    "conceptual": {
+     "recall": 0.7,
+     "mrr": 0.5177777777777778,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    },
+    "synthesis": {
+     "recall": 0.72,
+     "mrr": 0.6613333333333332,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    },
+    "unanswerable": {
+     "recall": NaN,
+     "mrr": NaN,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    }
+   },
+   "vs_prev": {
+    "precision": {
+     "diff": -0.01176470588235294,
+     "lo": -0.04,
+     "hi": 0.01647058823529412,
+     "p": 0.4484,
+     "n": 85
+    },
+    "recall": {
+     "diff": 0.01764705882352941,
+     "lo": -0.058823529411764705,
+     "hi": 0.1,
+     "p": 0.6952,
+     "n": 85
+    },
+    "mrr": {
+     "diff": 0.019019607843137255,
+     "lo": -0.05686764705882353,
+     "hi": 0.09666666666666666,
+     "p": 0.6268,
+     "n": 85
+    },
+    "doc_hit": {
+     "diff": 0.047058823529411764,
+     "lo": 0.011764705882352941,
+     "hi": 0.09411764705882353,
+     "p": 0.0344,
+     "n": 85
+    },
+    "faithfulness": {
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "p": NaN,
+     "n": 0
+    },
+    "correctness": {
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "p": NaN,
+     "n": 0
+    },
+    "abstention_correct": {
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "p": NaN,
+     "n": 0
+    },
+    "citation_valid": {
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "p": NaN,
+     "n": 0
+    }
+   },
+   "latency": {
+    "retrieval_p50": 954.6,
+    "retrieval_p95": 1333.895,
+    "total_p50": NaN,
+    "total_p95": NaN
+   },
+   "cost": {
+    "calls_per_q": 0,
+    "in_tokens_per_q": 0,
+    "out_tokens_per_q": 0,
+    "usd_per_q": 0,
+    "judge_usd_total": 0,
+    "models": []
+   }
+  },
+  "r4_rerank": {
+   "metrics": {
+    "precision": {
+     "mean": 0.3270588235294118,
+     "lo": 0.28470588235294114,
+     "hi": 0.3717647058823529,
+     "n": 85
+    },
+    "recall": {
+     "mean": 0.8411764705882353,
+     "lo": 0.7705882352941177,
+     "hi": 0.9117647058823529,
+     "n": 85
+    },
+    "mrr": {
+     "mean": 0.7901960784313726,
+     "lo": 0.711764705882353,
+     "hi": 0.8627450980392158,
+     "n": 85
+    },
+    "doc_hit": {
+     "mean": 0.9411764705882353,
+     "lo": 0.8941176470588236,
+     "hi": 0.9882352941176471,
+     "n": 85
+    },
+    "faithfulness": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "correctness": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "abstention_correct": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "citation_valid": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    }
+   },
+   "by_type": {
+    "lookup": {
+     "recall": 0.8333333333333334,
+     "mrr": 0.7777777777777778,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    },
+    "conceptual": {
+     "recall": 0.9,
+     "mrr": 0.7944444444444444,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    },
+    "synthesis": {
+     "recall": 0.78,
+     "mrr": 0.8,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    },
+    "unanswerable": {
+     "recall": NaN,
+     "mrr": NaN,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    }
+   },
+   "vs_prev": {
+    "precision": {
+     "diff": 0.08705882352941176,
+     "lo": 0.05176470588235295,
+     "hi": 0.12235294117647057,
+     "p": 0.0,
+     "n": 85
+    },
+    "recall": {
+     "diff": 0.13529411764705881,
+     "lo": 0.047058823529411764,
+     "hi": 0.2235294117647059,
+     "p": 0.0044,
+     "n": 85
+    },
+    "mrr": {
+     "diff": 0.24490196078431373,
+     "lo": 0.15705392156862744,
+     "hi": 0.3343235294117646,
+     "p": 0.0,
+     "n": 85
+    },
+    "doc_hit": {
+     "diff": 0.08235294117647059,
+     "lo": 0.023529411764705882,
+     "hi": 0.15294117647058825,
+     "p": 0.0164,
+     "n": 85
+    },
+    "faithfulness": {
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "p": NaN,
+     "n": 0
+    },
+    "correctness": {
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "p": NaN,
+     "n": 0
+    },
+    "abstention_correct": {
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "p": NaN,
+     "n": 0
+    },
+    "citation_valid": {
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "p": NaN,
+     "n": 0
+    }
+   },
+   "latency": {
+    "retrieval_p50": 5736.2,
+    "retrieval_p95": 17552.199999999993,
+    "total_p50": NaN,
+    "total_p95": NaN
+   },
+   "cost": {
+    "calls_per_q": 0,
+    "in_tokens_per_q": 0,
+    "out_tokens_per_q": 0,
+    "usd_per_q": 0,
+    "judge_usd_total": 0,
+    "models": []
+   }
+  },
+  "r5_router": {
+   "metrics": {
+    "precision": {
+     "mean": 0.3694117647058824,
+     "lo": 0.3270588235294118,
+     "hi": 0.4117647058823529,
+     "n": 85
+    },
+    "recall": {
+     "mean": 0.9,
+     "lo": 0.8411764705882353,
+     "hi": 0.9529411764705882,
+     "n": 85
+    },
+    "mrr": {
+     "mean": 0.8627450980392156,
+     "lo": 0.7980392156862747,
+     "hi": 0.9235294117647059,
+     "n": 85
+    },
+    "doc_hit": {
+     "mean": 0.9882352941176471,
+     "lo": 0.9647058823529412,
+     "hi": 1.0,
+     "n": 85
+    },
+    "faithfulness": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "correctness": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "abstention_correct": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "citation_valid": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    }
+   },
+   "by_type": {
+    "lookup": {
+     "recall": 1.0,
+     "mrr": 0.9833333333333333,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    },
+    "conceptual": {
+     "recall": 0.9,
+     "mrr": 0.7944444444444444,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    },
+    "synthesis": {
+     "recall": 0.78,
+     "mrr": 0.8,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    },
+    "unanswerable": {
+     "recall": NaN,
+     "mrr": NaN,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    }
+   },
+   "vs_prev": {
+    "precision": {
+     "diff": 0.042352941176470586,
+     "lo": 0.021176470588235297,
+     "hi": 0.06588235294117648,
+     "p": 0.0,
+     "n": 85
+    },
+    "recall": {
+     "diff": 0.058823529411764705,
+     "lo": 0.011764705882352941,
+     "hi": 0.11764705882352941,
+     "p": 0.01,
+     "n": 85
+    },
+    "mrr": {
+     "diff": 0.07254901960784314,
+     "lo": 0.023529411764705882,
+     "hi": 0.12941176470588237,
+     "p": 0.0012,
+     "n": 85
+    },
+    "doc_hit": {
+     "diff": 0.047058823529411764,
+     "lo": 0.011764705882352941,
+     "hi": 0.09411764705882353,
+     "p": 0.0376,
+     "n": 85
+    },
+    "faithfulness": {
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "p": NaN,
+     "n": 0
+    },
+    "correctness": {
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "p": NaN,
+     "n": 0
+    },
+    "abstention_correct": {
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "p": NaN,
+     "n": 0
+    },
+    "citation_valid": {
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "p": NaN,
+     "n": 0
+    }
+   },
+   "latency": {
+    "retrieval_p50": 6702.6,
+    "retrieval_p95": 14451.904999999999,
+    "total_p50": NaN,
+    "total_p95": NaN
+   },
+   "cost": {
+    "calls_per_q": 0,
+    "in_tokens_per_q": 0,
+    "out_tokens_per_q": 0,
+    "usd_per_q": 0,
+    "judge_usd_total": 0,
+    "models": []
+   }
+  },
+  "g1_grounded": {
+   "metrics": {
+    "precision": {
+     "mean": 0.3694117647058824,
+     "lo": 0.3270588235294118,
+     "hi": 0.4117647058823529,
+     "n": 85
+    },
+    "recall": {
+     "mean": 0.9,
+     "lo": 0.8411764705882353,
+     "hi": 0.9529411764705882,
+     "n": 85
+    },
+    "mrr": {
+     "mean": 0.8627450980392156,
+     "lo": 0.7980392156862747,
+     "hi": 0.9235294117647059,
+     "n": 85
+    },
+    "doc_hit": {
+     "mean": 0.9882352941176471,
+     "lo": 0.9647058823529412,
+     "hi": 1.0,
+     "n": 85
+    },
+    "faithfulness": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "correctness": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "abstention_correct": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "citation_valid": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    }
+   },
+   "by_type": {
+    "lookup": {
+     "recall": 1.0,
+     "mrr": 0.9833333333333333,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    },
+    "conceptual": {
+     "recall": 0.9,
+     "mrr": 0.7944444444444444,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    },
+    "synthesis": {
+     "recall": 0.78,
+     "mrr": 0.8,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    },
+    "unanswerable": {
+     "recall": NaN,
+     "mrr": NaN,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    }
+   },
+   "vs_prev": {
+    "precision": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0,
+     "n": 85
+    },
+    "recall": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0,
+     "n": 85
+    },
+    "mrr": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0,
+     "n": 85
+    },
+    "doc_hit": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0,
+     "n": 85
+    },
+    "faithfulness": {
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "p": NaN,
+     "n": 0
+    },
+    "correctness": {
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "p": NaN,
+     "n": 0
+    },
+    "abstention_correct": {
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "p": NaN,
+     "n": 0
+    },
+    "citation_valid": {
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "p": NaN,
+     "n": 0
+    }
+   },
+   "latency": {
+    "retrieval_p50": 6702.6,
+    "retrieval_p95": 14451.904999999999,
+    "total_p50": NaN,
+    "total_p95": NaN
+   },
+   "cost": {
+    "calls_per_q": 0,
+    "in_tokens_per_q": 0,
+    "out_tokens_per_q": 0,
+    "usd_per_q": 0,
+    "judge_usd_total": 0,
+    "models": []
+   }
+  },
+  "g2_verified": {
+   "metrics": {
+    "precision": {
+     "mean": 0.3694117647058824,
+     "lo": 0.3270588235294118,
+     "hi": 0.4117647058823529,
+     "n": 85
+    },
+    "recall": {
+     "mean": 0.9,
+     "lo": 0.8411764705882353,
+     "hi": 0.9529411764705882,
+     "n": 85
+    },
+    "mrr": {
+     "mean": 0.8627450980392156,
+     "lo": 0.7980392156862747,
+     "hi": 0.9235294117647059,
+     "n": 85
+    },
+    "doc_hit": {
+     "mean": 0.9882352941176471,
+     "lo": 0.9647058823529412,
+     "hi": 1.0,
+     "n": 85
+    },
+    "faithfulness": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "correctness": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "abstention_correct": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    },
+    "citation_valid": {
+     "mean": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "n": 0
+    }
+   },
+   "by_type": {
+    "lookup": {
+     "recall": 1.0,
+     "mrr": 0.9833333333333333,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    },
+    "conceptual": {
+     "recall": 0.9,
+     "mrr": 0.7944444444444444,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    },
+    "synthesis": {
+     "recall": 0.78,
+     "mrr": 0.8,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    },
+    "unanswerable": {
+     "recall": NaN,
+     "mrr": NaN,
+     "correctness": NaN,
+     "faithfulness": NaN,
+     "abstention_correct": NaN
+    }
+   },
+   "vs_prev": {
+    "precision": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0,
+     "n": 85
+    },
+    "recall": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0,
+     "n": 85
+    },
+    "mrr": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0,
+     "n": 85
+    },
+    "doc_hit": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0,
+     "n": 85
+    },
+    "faithfulness": {
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "p": NaN,
+     "n": 0
+    },
+    "correctness": {
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "p": NaN,
+     "n": 0
+    },
+    "abstention_correct": {
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "p": NaN,
+     "n": 0
+    },
+    "citation_valid": {
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "p": NaN,
+     "n": 0
+    }
+   },
+   "latency": {
+    "retrieval_p50": 6702.6,
+    "retrieval_p95": 14451.904999999999,
+    "total_p50": NaN,
+    "total_p95": NaN
+   },
+   "cost": {
+    "calls_per_q": 0,
+    "in_tokens_per_q": 0,
+    "out_tokens_per_q": 0,
+    "usd_per_q": 0,
+    "judge_usd_total": 0,
+    "models": []
+   }
+  }
+ },
+ "complete_steps": [
+  "r0_dense",
+  "r1_hybrid",
+  "r2_ctx",
+  "r3_layout",
+  "r4_rerank",
+  "r5_router",
+  "g1_grounded",
+  "g2_verified"
+ ],
+ "n_items": 100,
+ "requested_steps": [
+  "r0_dense",
+  "r1_hybrid",
+  "r2_ctx",
+  "r3_layout",
+  "r4_rerank",
+  "r5_router",
+  "g1_grounded",
+  "g2_verified"
+ ],
+ "subset": "all non-rejected items (100; 0 human-verified)",
+ "run": "2026-12-12_retrieval100",
+ "retrieval_only": true
+}

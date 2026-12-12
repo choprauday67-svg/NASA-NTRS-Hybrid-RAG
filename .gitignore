@@ -1,0 +1,50 @@
+# --- secrets / local config ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# --- data (downloaded NASA PDFs, parsed pages, metadata, LLM response cache, DB dumps) ---
+data/
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql.gz
+pgdata/
+
+# --- eval: keep the final runs only (aborted/partial runs stay local) ---
+eval/runs/*
+!eval/runs/2026-12-12_retrieval100/
+!eval/runs/2026-12-12_q25/
+
+# --- logs, temp, backups ---
+logs/
+*.log
+*.tmp
+*.bak
+*.orig
+*~
+
+# --- frontend (static/ is the committed build) ---
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+
+# --- editor / OS ---
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db

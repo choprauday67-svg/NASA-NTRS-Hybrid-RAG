@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/* Tokens: deep-space navy, instrument white, slate, Kapton gold (spacecraft thermal-blanket foil),
+   telemetry blue for citations, and a muted red reserved for citations that fail verification. */
+@theme {
+  --color-void: #05070d;
+  --color-deck: #070b14;
+  --color-panel: #0d1422;
+  --color-rule: #1c2638;
+  --color-ink: #e6eaf0;
+  --color-slate: #8b95a7;
+  --color-kapton: #d4a84b;
+  --color-kapton-deep: #8f6d24;
+  --color-telemetry: #7fb2e5;
+  --color-fault: #e0705e;
+
+  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
+}
+
+html {
+  background: var(--color-void);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-kapton) 40%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-kapton);
+  outline-offset: 3px;
+}
+
+@keyframes scan {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(250%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
