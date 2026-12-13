@@ -1,3 +1,11 @@
+
+
+https://github.com/user-attachments/assets/deda4e78-e01b-4e00-a391-95324151a856
+
+
+
+https://github.com/user-attachments/assets/907dfccb-e619-49d7-9ca5-7892bbb7ca14
+
 # NASA NTRS Hybrid RAG
 
 Question answering over **397 NASA propulsion reports** (NASA Technical Reports Server, 2018–2026),
