@@ -1,11 +1,3 @@
-
-
-https://github.com/user-attachments/assets/deda4e78-e01b-4e00-a391-95324151a856
-
-
-
-https://github.com/user-attachments/assets/907dfccb-e619-49d7-9ca5-7892bbb7ca14
-
 # NASA NTRS Hybrid RAG
 
 Question answering over **397 NASA propulsion reports** (NASA Technical Reports Server, 2018–2026),
@@ -26,12 +18,12 @@ No LangChain or LlamaIndex: every stage is plain Python and SQL.
 
 ## Demo
 
-[![Demo: a question is typed, answered with page citations, and checked claim by claim](docs/demo-preview.gif)](docs/demo.mp4)
+https://github.com/user-attachments/assets/deda4e78-e01b-4e00-a391-95324151a856
 
-**[Watch the full 80-second demo (MP4)](docs/demo.mp4)**. It covers the airlock intro, choosing a pipeline
-stage, a cited and claim-verified answer with its source passages, and an honest "no answer" for an
-off-topic question. Answers in the recording were served from the response cache, so they appear
-faster than a first-time query on the free model tier (typically 10–40 s).
+An 80-second walkthrough: the airlock intro, choosing a pipeline stage, a question answered with page
+citations and claim-by-claim verification, the source passages behind it, and an honest "no answer" for
+an off-topic question. Answers in the recording come from the response cache, so they appear faster
+than a first-time query on the free model tier (typically 10–40 s).
 
 ## Headline results
 
