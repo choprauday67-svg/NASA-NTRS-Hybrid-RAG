@@ -16,6 +16,15 @@ bootstrap confidence intervals, a human-verified question sample and a human-cal
 
 No LangChain or LlamaIndex: every stage is plain Python and SQL.
 
+## Demo
+
+[![Demo: a question is typed, answered with page citations, and checked claim by claim](docs/demo-preview.gif)](docs/demo.mp4)
+
+**[Watch the full 80-second demo (MP4)](docs/demo.mp4)**. It covers the airlock intro, choosing a pipeline
+stage, a cited and claim-verified answer with its source passages, and an honest "no answer" for an
+off-topic question. Answers in the recording were served from the response cache, so they appear
+faster than a first-time query on the free model tier (typically 10–40 s).
+
 ## Headline results
 
 | | baseline (`r0_dense`) | final (`r5_router` / `g2_verified`) | n |
