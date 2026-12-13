@@ -32,15 +32,25 @@ function pages(h: Hit) {
   return h.page_start === h.page_end ? `p. ${h.page_start}` : `pp. ${h.page_start}–${h.page_end}`
 }
 
+// Parsed PDF text keeps some HTML and Markdown (<mark>, <sup>, **bold**, # headings); show plain text.
+function plain(text: string) {
+  return text
+    .replace(/<[^>]+>/g, "")
+    .replace(/\*\*|__|`/g, "")
+    .replace(/^#+\s*/gm, "")
+    .replace(/\s+/g, " ")
+    .trim()
+}
+
 function Passage({ hit, rank, cited }: { hit: Hit; rank: number; cited: boolean }) {
   const [open, setOpen] = useState(false)
-  const preview = hit.content.replace(/\s+/g, " ").trim()
+  const preview = plain(hit.content)
   return (
     <li className="border-t border-rule py-4 first:border-t-0 first:pt-0">
       <div className="flex items-baseline gap-3">
         <span className="w-5 shrink-0 text-right font-mono text-xs text-slate">{rank}</span>
         <div className="min-w-0 flex-1">
-          <p className="text-[15px] font-semibold leading-snug text-ink">{hit.title}</p>
+          <p className="text-[15px] font-semibold leading-snug text-ink">{plain(hit.title)}</p>
           <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-slate">
             <span className="font-mono text-[12px] text-ink/80">{hit.report_number}</span>
             <span>{pages(hit)}</span>
@@ -49,7 +59,7 @@ function Passage({ hit, rank, cited }: { hit: Hit; rank: number; cited: boolean 
             {hit.chunk_type === "table" ? <span className="text-kapton">Table</span> : null}
             {cited ? <span className="text-telemetry">Cited in answer</span> : null}
           </p>
-          {hit.section_path ? <p className="mt-1 text-[13px] text-slate/80">{hit.section_path}</p> : null}
+          {hit.section_path ? <p className="mt-1 text-[13px] text-slate/80">{plain(hit.section_path)}</p> : null}
           <p className={cn("mt-2 text-[14px] leading-relaxed text-slate", !open && "line-clamp-2")}>{preview}</p>
           <div className="mt-2 flex gap-4 text-[13px]">
             <button type="button" onClick={() => setOpen(!open)} className="font-medium text-ink/80 hover:text-ink">

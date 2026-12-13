@@ -10,7 +10,7 @@ import { StagePicker } from "./StagePicker"
 const EXAMPLES = [
   "What erosion rate was measured on the AEPS Hall thruster pole covers during wear testing?",
   "What vacuum levels can the In-Space Propulsion facility at Plum Brook reach for hot-fire tests?",
-  "What specific impulse does the centrifugal nuclear thermal rocket promise with hydrogen propellant?",
+  "What specific impulse does the Centrifugal Gas Core Reactor (CGCR) promise when using hydrogen as propellant?",
   "Who won the 2022 FIFA World Cup?",
 ]
 
