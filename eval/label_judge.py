@@ -1,7 +1,7 @@
 """Calibrate the LLM judge against your own labels and report Cohen's kappa.
 
     python -m eval.label_judge --run <run_name>            # label ~40 judged answers (resumable)
-    python -m eval.label_judge --run <run_name> --n 24     # compact: 3 answers per ladder step
+    python -m eval.label_judge --run <run_name> --n 24     # compact: spread evenly over the run's steps
     python -m eval.label_judge --run <run_name> --report   # kappa only
 
 Samples answered (non-abstained) records stratified across steps, shows question / reference /

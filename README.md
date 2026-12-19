@@ -3,7 +3,7 @@
 Question answering over **397 NASA propulsion reports** (NASA Technical Reports Server, 2018–2026),
 with answers that cite report number and page, a claim-level citation verifier, and an evaluation
 that measures **which retrieval and generation choices actually help**, one change at a time, with
-bootstrap confidence intervals, a human-verified question sample and a human-calibrated judge.
+bootstrap confidence intervals, a human-verified question sample and an LLM judge compared against human labels.
 
 - **Retrieval:** PostgreSQL + pgvector (HNSW) and weighted full-text search (GIN), fused by reciprocal
   rank fusion in one SQL query; bge-large embeddings; bge-reranker-large cross-encoder; a query
@@ -29,14 +29,14 @@ than a first-time query on the free model tier (typically 10–40 s).
 
 | | baseline (`r0_dense`) | final (`r5_router` / `g2_verified`) | n |
 |---|---|---|---|
-| Recall@5 (page level) | 0.69 [0.59, 0.78] | **0.90** [0.84, 0.95] ✱ | 100 questions |
-| MRR@5 | 0.60 [0.51, 0.69] | **0.86** [0.80, 0.92] ✱ | 100 questions |
-| Answer correctness | 0.75 [0.53, 0.94] | **0.94** [0.84, 1.00] | 19 questions, paired |
-| Abstention accuracy | 0.74 | **1.00** | 19 questions, paired |
+| Recall@5 (page level) | 0.69 [0.59, 0.78] | **0.90** [0.84, 0.95] ✱ | 85 answerable of 100 |
+| MRR@5 | 0.60 [0.51, 0.69] | **0.86** [0.80, 0.92] ✱ | 85 answerable of 100 |
+| Answer correctness | 0.75 [0.53, 0.94] | 0.94 [0.84, 1.00] (p=0.09) | 16 answerable of 19 |
+| Abstention accuracy | 0.74 | **1.00** ✱ | 19, only 3 unanswerable |
 | Citation validity | – | **1.00** | 19 questions, paired |
 
-✱ = significant in a paired bootstrap over the steps in between. The answer-quality sample is small,
-so its intervals are wide; see [Results and evaluation](#results-and-evaluation) for every step and caveat.
+✱ = 95% CI of the direct baseline-to-final paired bootstrap difference excludes 0 (R@5 +0.21 [0.12, 0.31],
+MRR@5 +0.26 [0.17, 0.36]). The answer-quality sample is small, so treat those rows as indicative; see [Results and evaluation](#results-and-evaluation) for every step and caveat.
 
 ## Architecture
 
@@ -72,7 +72,8 @@ attributed to that one change.
 | 7 | `g1_grounded` | + citation-grounded prompt: every sentence cited `[REPORT, p. N]`, structured abstention |
 | 8 | `g2_verified` | + claim-level verification: unsupported sentences removed; abstain if nothing survives |
 
-Stages 1–6 use a plain "answer from the context" prompt, so the prompt change in stage 7 is measured on its own.
+Stages 1–6 use a plain "answer from the context" prompt. The ladder is designed to isolate the prompt change in
+stage 7, but the published answer-quality run skipped stage 6, so there it is combined with the router.
 
 ## Quickstart
 
@@ -168,13 +169,16 @@ Unanswerable questions are excluded from retrieval metrics. Stages 7–8 reuse s
 R@5 by question type at `r5_router`: lookup 1.00, conceptual 0.90, synthesis 0.78.
 
 - **The reranker is the decisive step:** +0.25 MRR@5 and +0.14 R@5, both significant.
-- **The router is a cheap, significant gain:** lookup R@5 rises from 0.83 to 1.00 because report IDs
-  such as `GRC-E-DAA-TN56602` are resolved in SQL instead of by embedding similarity.
+- **The router is a cheap gain, for lookups only:** lookup R@5 rises from 0.83 to 1.00 because report IDs
+  such as `GRC-E-DAA-TN56602` are resolved in SQL instead of by embedding similarity. Conceptual and
+  synthesis scores did not change. Lookups are 30 of the 85 scored questions and nearly all name the
+  report ID, so the overall gain depends on how often real users ask by ID.
 - **The intermediate first-stage steps are flat.** Hybrid search, contextual headers and layout-aware
   chunks did not move R@5 or MRR@5 significantly on this question set (hybrid MRR −0.06, p=0.07).
   The questions are long natural-language sentences, where keyword matching mostly adds candidates
   for the reranker to sort rather than better top ranks. Headers and layout chunks shift DocHit@5
-  by ±0.05 in opposite directions. These are honest negative results, not tuned away.
+  by ±0.05 in opposite directions. Dense search plus the reranker, without these steps, was not tested,
+  so their contribution to the final system is unknown.
 
 Latency: first-stage search p50 0.2–0.5 s, with the hybrid SQL itself ~57 ms (HNSW + GIN, verified with
 `EXPLAIN ANALYZE`); the reranker adds ~1.4 s on an RTX 2050. The p95 values in the run report (14–18 s)
@@ -197,9 +201,10 @@ keeps the comparison paired. At n=19 the confidence intervals are wide: read the
 
 - **Better retrieval became better answers:** correctness 0.75 → 0.94 (+0.19, p=0.02) from dense-only
   to reranked retrieval, with the same prompt and model.
-- **The grounded prompt teaches abstention:** abstention accuracy 0.79 → 0.95 (p=0.08); unanswerable
-  questions in the subset went from 0/3 abstained to 2/3, with no loss of correctness.
-- **The verifier closes the gap:** citation validity 0.94 → 1.00 and abstention accuracy → 1.00 (3/3),
+- **Abstention improved with the grounded prompt and router together:** accuracy 0.79 → 0.95 (p=0.08, not
+  significant), and unanswerable questions abstained went from 0/3 to 2/3. `r5_router` was not run
+  end to end, so this step changes both retrieval and prompt and can't be credited to the prompt alone.
+- **The verifier closes the gap:** citation validity 0.94 → 1.00 and abstention accuracy → 1.00 (3/3, a very small sample),
   because unsupported sentences are dropped and an answer with nothing supported becomes an
   abstention. Cost: one extra verifier call per answer.
 - **Faithfulness (0.96–0.98) is the weakest column.** See the calibration below.
@@ -210,7 +215,7 @@ depending on load. The local retrieval stack takes about 2 s.
 
 ### Judge calibration: 24 human-labelled answers
 
-Three answers per stage, labelled without seeing the judge's verdict (`eval.label_judge`).
+Six answers from each of the four end-to-end stages (14 distinct questions), labelled without seeing the judge's verdict (`eval.label_judge`).
 
 | judge output | Cohen's κ | raw agreement | reading |
 |---|---|---|---|
@@ -225,8 +230,9 @@ sensitivity, so the faithfulness scores above mean *no unsupported claims detect
 not a calibrated faithfulness rate.
 
 The judge must quote the supporting passage for every claim, and code checks that the quote is in
-the retrieved text. Before that check it rated every answer 1.000; with it, the judge catches planted,
-obviously false claims (unit-tested), but it can still miss subtle overstatements. **Next step:**
+the retrieved text. Before that check it rated every answer 1.000. With it, the judge caught a false claim
+planted in one answer (a single manual check; the unit test covers only the quote matching), but it can
+still miss subtle overstatements. **Next step:**
 calibrate on a sample enriched with deliberately corrupted answers (swapped numbers, wrong report,
 unsupported extrapolation) so both classes are well represented.
 
